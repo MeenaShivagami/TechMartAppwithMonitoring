@@ -1,0 +1,35 @@
+version: "3"
+
+services:
+
+  product-service:
+    build: ./product-service
+    ports:
+      - "3001:3001"
+
+  cart-service:
+    build: ./cart-service
+    ports:
+      - "3002:3002"
+
+  order-service:
+    build: ./order-service
+    ports:
+      - "3003:3003"
+
+  user-service:
+    build: ./user-service
+    ports:
+      - "3004:3004"
+
+  prometheus:
+    image: prom/prometheus
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
+
+  grafana:
+    image: grafana/grafana
+    ports:
+      - "3005:3000"
